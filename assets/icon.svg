@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1938"/>
+      <stop offset="0.48" stop-color="#4a2e64"/>
+      <stop offset="0.8" stop-color="#c1556a"/>
+      <stop offset="1" stop-color="#f4a56a"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#dusk)"/>
+    <g fill="#120f24">
+      <path d="M100 590 Q512 652 924 590" fill="none" stroke="#120f24" stroke-width="15"/>
+      <g transform="translate(338 616) scale(1.12)">
+    <path d="M-34 -34 L-86 26 L-52 30 L-6 -12 Z"/>
+    <ellipse cx="0" cy="-64" rx="52" ry="64" transform="rotate(12 0 -64)"/>
+    <circle cx="26" cy="-132" r="35"/>
+    <path d="M56 -142 L88 -128 L56 -116 Z"/>
+  </g>
+      <g transform="translate(478 620) scale(0.94)">
+    <path d="M-34 -34 L-86 26 L-52 30 L-6 -12 Z"/>
+    <ellipse cx="0" cy="-64" rx="52" ry="64" transform="rotate(12 0 -64)"/>
+    <circle cx="26" cy="-132" r="35"/>
+    <path d="M56 -142 L88 -128 L56 -116 Z"/>
+  </g>
+      <g transform="translate(706 613) scale(1.18)">
+    <path d="M-34 -34 L-86 26 L-52 30 L-6 -12 Z"/>
+    <ellipse cx="0" cy="-64" rx="52" ry="64" transform="rotate(12 0 -64)"/>
+    <circle cx="26" cy="-132" r="35"/>
+    <path d="M56 -142 L88 -128 L56 -116 Z"/>
+  </g>
+    </g>
+  </g>
+</svg>

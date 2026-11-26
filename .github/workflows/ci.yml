@@ -1,0 +1,73 @@
+# Checks every push and, on a version tag, builds Roost.app and publishes it as
+# a GitHub release, along with what the app reads to update itself.
+
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v[0-9]*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm install --global pnpm@10
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: cargo fmt --all --check
+      # The app embeds the interface and the helper. To lint and test it, any
+      # file in the helper's place will do.
+      - run: pnpm build
+      - run: mkdir -p src-tauri/binaries && touch src-tauri/binaries/roost-helper-aarch64-apple-darwin
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: check
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      # A release is its tag, the version the app reports, and what CHANGELOG.md says about it.
+      - name: Notes
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)
+          [ "$TAG" = "v$version" ] || { echo "The tag is $TAG, Cargo.toml says $version"; exit 1; }
+          awk -v version="$version" '/^## /{ found = ($2 == version); next } found' CHANGELOG.md > notes.md
+          grep -q . notes.md || { echo "CHANGELOG.md says nothing about $version"; exit 1; }
+      - run: npm install --global pnpm@10
+      - run: pnpm install --frozen-lockfile
+      # Signed with the key whose public half is in tauri.conf.json: the app
+      # installs an update only when the signature is of that key.
+      - name: Build
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        run: pnpm tauri build --config '{"bundle":{"createUpdaterArtifacts":true}}'
+      # The archive is both the download and the update. latest.json is what
+      # the app asks for to learn of it.
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd target/release/bundle/macos
+          mv Roost.app.tar.gz Roost_aarch64.app.tar.gz
+          jq -n \
+            --arg version "${TAG#v}" \
+            --arg date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg url "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Roost_aarch64.app.tar.gz" \
+            --rawfile notes "$GITHUB_WORKSPACE/notes.md" \
+            --rawfile signature Roost.app.tar.gz.sig \
+            '{version: $version, notes: $notes, pub_date: $date,
+              platforms: {"darwin-aarch64": {signature: ($signature | rtrimstr("\n")), url: $url}}}' > latest.json
+          gh release create "$TAG" --title "Roost $TAG" --notes-file "$GITHUB_WORKSPACE/notes.md" \
+            Roost_aarch64.app.tar.gz latest.json

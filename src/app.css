@@ -1,0 +1,242 @@
+/* The colours come from the icon: a dusk sky over a wire. Indigo for ink, plum for
+   what can be pressed, and green only for a tunnel that is up. */
+:root {
+  --paper: #fdfcfe;
+  --side: #f3f1f7;
+  --raised: #ffffff;
+  --ink: #1c1938;
+  --ink-2: #5a5670;
+  --ink-3: #8d89a1;
+  --line: #e7e4ee;
+  --line-strong: #d2cedd;
+  --hover: rgba(28, 25, 56, 0.05);
+  --chosen: rgba(90, 55, 128, 0.11);
+  --accent: #5a3780;
+  --accent-ink: #ffffff;
+  --up: #1c9a6f;
+  --received: #6a4396;
+  --sent: #1f8fa8;
+  --busy: #c2741a;
+  --bad: #c1455c;
+  --bad-wash: rgba(193, 69, 92, 0.09);
+  --veil: rgba(28, 25, 56, 0.28);
+  --shadow: 0 18px 48px rgba(28, 25, 56, 0.22), 0 0 0 1px rgba(28, 25, 56, 0.08);
+
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  color-scheme: light dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #181624;
+    --side: #1e1c2c;
+    --raised: #262336;
+    --ink: #edeaf5;
+    --ink-2: #aca7c1;
+    --ink-3: #7b7692;
+    --line: #2b283a;
+    --line-strong: #3f3b53;
+    --hover: rgba(237, 234, 245, 0.06);
+    --chosen: rgba(183, 154, 230, 0.17);
+    --accent: #b79ae6;
+    --accent-ink: #1c1938;
+    --up: #4fcb9d;
+    --received: #9d7be0;
+    --sent: #35aeb4;
+    --busy: #f0a95f;
+    --bad: #ee8496;
+    --bad-wash: rgba(238, 132, 150, 0.12);
+    --veil: rgba(8, 7, 14, 0.55);
+    --shadow: 0 18px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(237, 234, 245, 0.1);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+h1,
+h2,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Text the user may want to copy: addresses, keys, paths, what went wrong. */
+.copyable {
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.figures {
+  font-variant-numeric: tabular-nums;
+}
+
+.button {
+  height: 28px;
+  padding: 0 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--raised);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--ink-3);
+}
+
+.button:active:not(:disabled) {
+  background: var(--hover);
+}
+
+.button:disabled {
+  opacity: 0.45;
+}
+
+.button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.button.primary:hover:not(:disabled) {
+  border-color: var(--accent);
+  filter: brightness(1.1);
+}
+
+.button.primary:active:not(:disabled) {
+  background: var(--accent);
+  filter: brightness(0.93);
+}
+
+.button.danger {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: var(--accent-ink);
+}
+
+.field {
+  width: 100%;
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--raised);
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.field::placeholder {
+  color: var(--ink-3);
+}
+
+.field:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.problem {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: var(--bad-wash);
+  color: var(--bad);
+}
+
+/* The daemon's messages start in lower case. */
+.problem::first-letter {
+  text-transform: uppercase;
+}
+
+/* A screen of its own beside the sidebar: a title over what scrolls. */
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.screen > header {
+  flex: none;
+  padding: 24px 20px 8px 28px;
+}
+
+.screen h1 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.screen .facts {
+  display: flex;
+  gap: 16px;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.screen > .content {
+  flex: 1;
+  padding: 2px 28px 28px;
+  overflow: auto;
+}
+
+.nothing {
+  padding: 56px 0;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
