@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.6 (2026-12-09)
+
+- Tauri 2.13 and the other dependencies brought up to date.
+- serde_json 1.0.157, which closes RUSTSEC-2026-0649, RUSTSEC-2026-0650 and
+  RUSTSEC-2026-0659. A crafted JSON could overflow the stack or slip invalid
+  JSON past a check. Roost's own code is not affected; the JSON Tauri reads is,
+  among it the file the update is learned from.
+- The menu bar icon changes between resting and connected in one step, without
+  a flicker.
+
+After the update Roost asks to install its helper again, which takes an
+administrator password: the helper is of the app's version.
+
 ## 0.1.5 (2026-11-26)
 
 - Roost updates itself. It looks for a newer version when it opens and every

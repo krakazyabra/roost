@@ -29,8 +29,7 @@ type Line = (u16, String, Phase);
 impl Tray {
     pub fn new(app: &AppHandle) -> tauri::Result<Self> {
         let icon = TrayIconBuilder::new()
-            .icon(RESTING)
-            .icon_as_template(true)
+            .icon_templated(RESTING)
             .menu(&menu(app, &[])?)
             .on_menu_event(pick)
             .build(app)?;
@@ -53,8 +52,7 @@ impl Tray {
         let drawn = menu(&self.app, &lines).and_then(|menu| {
             self.icon.set_menu(Some(menu))?;
             self.icon
-                .set_icon(Some(if connected { CONNECTED } else { RESTING }))?;
-            self.icon.set_icon_as_template(true)
+                .set_icon_templated(Some(if connected { CONNECTED } else { RESTING }))
         });
         // Left unrecorded when it failed, so the next change tries again.
         if drawn.is_ok() {

@@ -8,7 +8,7 @@ bar icon: a dashboard of all of them with their traffic and peers, connect and
 disconnect each on its own, pick routed networks, change the daemons' settings.
 No connection is the main one.
 
-Apple silicon, macOS 12 or later. Version 0.1.5, written against NetBird 0.83.
+Apple silicon, macOS 12 or later. Version 0.1.6, written against NetBird 0.83.
 
 ## Install
 
